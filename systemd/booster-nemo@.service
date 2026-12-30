@@ -1,0 +1,20 @@
+[Unit]
+Description=Glacier application launch booster for %i (sandboxed)
+
+Requires=dbus.socket
+After=dbus.socket
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/sailjail --profile=%i.desktop -- /usr/libexec/mapplauncherd/booster-nemo --application=%i
+# Clean up the per application socket directory so that a stale socket
+# file is never mistaken for a warm booster instance.
+ExecStopPost=/usr/bin/rm -rf ${XDG_RUNTIME_DIR}/mapplauncherd/_%i
+# The instance is a background warm-up for the next launch: never let
+# it compete with interactive application startup for CPU or IO.
+CPUWeight=20
+IOSchedulingClass=idle
+Nice=10
+Restart=always
+RestartSec=1
+OOMScoreAdjust=-250
