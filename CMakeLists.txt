@@ -37,6 +37,13 @@ target_link_libraries(booster-nemo
 install(TARGETS booster-nemo
     DESTINATION ${CMAKE_INSTALL_FULL_LIBEXECDIR}/mapplauncherd/)
 
+# Post-link helper for boostable applications: clears the DF_1_PIE bit
+# so that boosters can dlopen() the binary. Applications call it from
+# their build after linking with the qt6-boostable pkg-config flags.
+add_executable(clearpie tools/clearpie.c)
+install(TARGETS clearpie
+    DESTINATION ${CMAKE_INSTALL_FULL_BINDIR})
+
 install(FILES qml/booster-nemo-preload.qml
     DESTINATION ${CMAKE_INSTALL_FULL_DATAROOTDIR}/mapplauncherd)
 
